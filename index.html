@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -365,7 +367,7 @@
   <span class="md-ellipsis">
     
   
-    3. Inversão de Controlo (IoC)
+    3. Inversão de controlo IoC
   
 
     
@@ -392,7 +394,7 @@
   <span class="md-ellipsis">
     
   
-    4. Injeção de Dependências
+    4. Injeção de dependências
   
 
     
@@ -532,13 +534,13 @@
 
   <h1>Bem-vindos</h1>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000C8000000E930F662D2.png" width="100" height="117" style="display:inline-block; margin:4px;width:2.646cm;height:3.083cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C8000000E930F662D2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000C8000000E90F858128.png" width="100" height="117" style="display:inline-block; margin:4px;width:2.646cm;height:3.083cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C8000000E90F858128.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000C8000000E930F662D2.png" width="100" height="117" style="display:inline-block; margin:4px;width:2.646cm;height:3.083cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C8000000E930F662D2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000C8000000E90F858128.png" width="100" height="117" style="display:inline-block; margin:4px;width:2.646cm;height:3.083cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C8000000E90F858128.png" /></td></tr></table>
 
-<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Spring IoC para .NET</p>
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #000000;">Spring IoC para .NET</p>
 
-<p><strong>Serge Tahé</strong>, abril de 2005</p>
+<p>Serge Tahé, abril de 2005</p>
 <hr style="border:0; border-top:0.06pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
-<p>Este documento é uma tradução da <a href="https://stahe.github.io/en-springioc-dotnet-avril-2005/"><u><span style="color: #000080">versão em inglês</span></u></a>, gerada por meio de <a href="https://www.deepl.com/"><u><span style="color: #000080">uma ferramenta automática</span></u></a>. Algumas expressões ou termos técnicos podem não refletir totalmente o significado original.</p>
+<p>Este documento é uma tradução da <a href="https://stahe.github.io/springioc-dotnet-avril-2005/"><u><span style="color: #000080">versão em francês</span></u></a>, gerada por meio de <a href="https://www.deepl.com/"><u><span style="color: #000080">uma ferramenta automática</span></u></a>. Algumas expressões ou termos técnicos podem não refletir totalmente o significado original.</p>
 <p><a href="https://stahe.github.io/en-word-odt-vers-html-janv-2026/"><u><span style="color: #0563c1">Este site foi criado utilizando o conversor [Word ou ODT -&gt; HTML] desenvolvido pelos sistemas de IA Gemini 3 e ChatGPT 5.2 em janeiro de 2026</span></u></a>.</p>
 <hr style="border:0; border-top:0.51pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
 
@@ -548,6 +550,7 @@
 <li>[<a href="https://stahe.github.io/pt-java-sept-1998/"><u><span style="color: #000080">Introdução à Linguagem Java (1998)</span></u></a>];</li>
 <li>[<a href="https://stahe.github.io/pt-servlets-java-juin-2002/"><u><span style="color: #000080">Introdução à Programação Web em Java com Servlets e Páginas JSP (2002)</span></u></a>];</li>
 <li>[<a href="https://stahe.github.io/pt-struts1x-dec-2003/"><u><span style="color: #000080">Introdução ao Struts 1.x através de exemplos (2003)</span></u></a>];</li>
+<li>[<a href="https://stahe.github.io/pt-java-web3tier-mars-2005/">Arquiteturas de três camadas e arquiteturas MVC com Struts, Spring e Java (2005)</a>] ;</li>
 <li>[<a href="https://stahe.github.io/pt-java-web-mvc-mai-2006/"><u><span style="color: #000080">Noções básicas de desenvolvimento Web MVC em Java através de exemplos (2006)</span></u></a>];</li>
 <li>[<a href="https://stahe.github.io/pt-jpa-juin-2007/"><u><span style="color: #000080">Persistência em Java 5 através da prática (2007)</span></u></a>];</li>
 <li>[<a href="https://stahe.github.io/pt-webservice-netbeans-glassfish-fev-2009/"><u><span style="color: #000080">Criação de um Serviço Web Java EE com o IDE NetBeans 6.5 e o Servidor Java EE GlassFish (2009)</span></u></a>];</li>
@@ -585,6 +588,7 @@
 </ul>
 <p><u><strong>PHP</strong></u></p>
 <ul>
+<li>[<a href="https://stahe.github.io/pt-progphp-nov-2002/">Introdução à programação de sites com PHP4 (2002)</a>] ;</li>
 <li>[<a href="https://stahe.github.io/pt-php4mvc-janvier-2004/"><u><span style="color: #000080">Metodologia de desenvolvimento MVC para uma aplicação web em PHP4 (2004)</span></u></a>];</li>
 <li>[<a href="https://stahe.github.io/pt-php5-juillet-2011/"><u><span style="color: #000080">Introdução à linguagem PHP5 através de exemplos (2011)</span></u></a>];</li>
 <li>[<a href="https://stahe.github.io/pt-php7-juillet-2019/"><u><span style="color: #000080">Introdução à linguagem PHP7 através de exemplos (2019)</span></u></a>];</li>

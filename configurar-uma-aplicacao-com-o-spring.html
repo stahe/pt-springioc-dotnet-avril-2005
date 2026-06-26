@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -374,7 +376,7 @@
   <span class="md-ellipsis">
     
   
-    3. Inversão de Controlo (IoC)
+    3. Inversão de controlo IoC
   
 
     
@@ -401,7 +403,7 @@
   <span class="md-ellipsis">
     
   
-    4. Injeção de Dependências
+    4. Injeção de dependências
   
 
     
@@ -540,35 +542,34 @@
 
 
 <h1 id="2-configurar-uma-aplicacao-com-o-spring">2. <span style="color: #365f91">Configurar uma aplicação com o Spring</span></h1>
-<p>Considere uma aplicação clássica de 3 camadas:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006EA000001322F08DDC2.png" width="680" height="118" style="display:inline-block; margin:4px;width:17.997cm;height:3.112cm;" class="odt-zoomable" data-zoom-src="images/10000000000006EA000001322F08DDC2.png" /></td></tr></table>
+<p>Consideremos uma aplicação clássica de três camadas:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006EA000001322F08DDC2.png" width="680" height="118" style="display:inline-block; margin:4px;width:17.997cm;height:3.11cm;" class="odt-zoomable" data-zoom-src="images/10000000000006EA000001322F08DDC2.png" /></td></tr></table>
 
-<p>Vamos assumir que o acesso à camada DAO é controlado por uma interface [IArticlesDao]:</p>
+<p>Vamos supor que o acesso à camada DAO é controlado por uma interface [IArticlesDao]:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">....</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">Namespace</span><span class="w"> </span><span class="nn">istia.st.articles.dao</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Interface</span><span class="w"> </span><span class="n">IArticlesDao</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">        </span><span class="c">&#39; list of all items</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">         </span><span class="c">&#39; lista de todos os artigos</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">        </span><span class="k">Function</span><span class="w"> </span><span class="nf">getAllArticles</span><span class="p">()</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IList</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">        </span><span class="c">&#39; add an article</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">         </span><span class="c">&#39; adiciona um artigo</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">        </span><span class="k">Function</span><span class="w"> </span><span class="nf">ajouteArticle</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">unArticle</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Article</span><span class="p">)</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">        </span><span class="c">&#39; deletes an article</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">         </span><span class="c">&#39; elimina um artigo</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">        </span><span class="k">Function</span><span class="w"> </span><span class="nf">supprimeArticle</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">idArticle</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="p">)</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="c">&#39; modify an article</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">         </span><span class="c">&#39; altera um artigo</span>
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">        </span><span class="k">Function</span><span class="w"> </span><span class="nf">modifieArticle</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">unArticle</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Article</span><span class="p">)</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">        </span><span class="c">&#39; search for an article</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">         </span><span class="c">&#39; procura um artigo</span>
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">        </span><span class="k">Function</span><span class="w"> </span><span class="nf">getArticleById</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">idArticle</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="p">)</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Article</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">        </span><span class="c">&#39; deletes all articles</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">         </span><span class="c">&#39; elimina todos os artigos</span>
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">        </span><span class="k">Sub</span><span class="w"> </span><span class="nf">clearAllArticles</span><span class="p">()</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">        </span><span class="c">&#39; inserts items within a transaction</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">         </span><span class="c">&#39; insere artigos numa transação</span>
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">        </span><span class="k">Sub</span><span class="w"> </span><span class="nf">doInsertionsInTransaction</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">articles</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Article</span><span class="p">())</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">        </span><span class="c">&#39; changes the stock of an item</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">         </span><span class="c">&#39; altera o stock de um artigo</span>
 <a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">        </span><span class="k">Function</span><span class="w"> </span><span class="nf">changerStockArticle</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">idArticle</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="p">,</span><span class="w"> </span><span class="k">ByVal</span><span class="w"> </span><span class="n">mouvement</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="p">)</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span>
 <a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">Interface</span>
 <a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="k">End</span><span class="w"> </span><span class="k">Namespace</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="k">End</span><span class="w"> </span><span class="k">Namespace</span>
 </code></pre></div>
-<p>Na camada de acesso a dados ou camada DAO (Data Access Object), é comum trabalhar com um SGBD. Considere o caso em que o acesso é feito através de um controlador ODBC. O esqueleto de uma classe que acede a esta fonte ODBC poderia ser o seguinte:</p>
+<p>Na camada de acesso aos dados, ou camada DAO (Data Access Object), é frequente trabalhar com um SGBD. Consideremos o caso em que este é acedido através de um controlador ODBC. O esboço de uma classe que acede a esta fonte ODBC poderia ser o seguinte:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">NameSpace</span><span class="w"> </span><span class="nn">istia.st.articles.dao</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">System.Data.Odbc</span>
@@ -576,16 +577,16 @@
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Class</span><span class="w"> </span><span class="nc">ArticlesDaoPlainODBC</span>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">        </span><span class="k">Implements</span><span class="w"> </span><span class="n">istia</span><span class="p">.</span><span class="n">st</span><span class="p">.</span><span class="n">articles</span><span class="p">.</span><span class="n">dao</span><span class="p">.</span><span class="n">IArticlesDao</span>
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">        </span><span class="c">&#39; private fields</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">         </span><span class="c">&#39; campos privados</span>
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">connexion</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">OdbcConnection</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">Nothing</span>
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">DSN</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span>
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">New</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">DSN</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="k">ByVal</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="k">ByVal</span><span class="w"> </span><span class="n">passwd</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">            </span><span class="c">&#39;retrieve the source name ODBC</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">             </span><span class="c">&#39;recupera-se o nome da fonte ODBC</span>
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">            </span><span class="k">Me</span><span class="p">.</span><span class="n">DSN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DSN</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">            </span><span class="c">&#39; we create the connection string</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">             </span><span class="c">&#39; cria-se a cadeia de ligação</span>
 <a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">connectString</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">String</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="s">&quot;DSN={0};UID={1};PWD={2}&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">DSN</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="n">passwd</span><span class="p">)</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">            </span><span class="c">&#39;we instantiate the connection</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">             </span><span class="c">&#39;instanciar a ligação</span>
 <a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">            </span><span class="n">connexion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">New</span><span class="w"> </span><span class="n">OdbcConnection</span><span class="p">(</span><span class="n">connectString</span><span class="p">)</span>
 <a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
@@ -593,22 +594,22 @@
 <a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">Class</span>
 <a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="k">End</span><span class="w"> </span><span class="k">NameSpace</span>
 </code></pre></div>
-<p>Para realizar uma operação na fonte ODBC, cada método requer um objeto [OdbcConnection] que representa a ligação à base de dados através da qual os dados serão trocados entre a base de dados e a aplicação. Para criar este objeto, são necessárias três informações:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>DSN como String
+<p>Para realizar uma operação na fonte ODBC, qualquer método necessita de um objeto [OdbcConnection] que represente a ligação à base de dados, através da qual transitarão as trocas de dados entre esta e a aplicação. Para criar este objeto, são necessárias três informações:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>DSN As String
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">o nome da fonte ODBC</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">o nome da fonte ODBC</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>user As String
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">o nome de utilizador utilizado para iniciar sessão</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>passwd como String
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">a identidade sob a qual se cria a ligação</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>passwd As String
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">a palavra-passe associada a esta identidade</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">a palavra-passe associada a essa identidade</div></td></tr></table>
 
-<p>A nossa classe [ArticlesDaoPlainODBC] obtém esta informação através do agente externo que instancia uma instância da classe. Poder-se-á questionar como é que o agente obtém as três informações necessárias para instanciar a classe [ArticlesDaoPlainODBC]. Vejamos um exemplo. Suponhamos que queremos escrever uma classe de teste para a camada [Dao]. Teríamos a seguinte arquitetura:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000055B000000C7F7381DD1.png" width="680" height="99" style="display:inline-block; margin:4px;width:17.997cm;height:2.612cm;" class="odt-zoomable" data-zoom-src="images/100000000000055B000000C7F7381DD1.png" /></td></tr></table>
+<p>A nossa classe [ArticlesDaoPlainODBC] obtém estas informações através do agente externo que instancia um membro da classe. Podemos questionar-nos sobre como é que este obtém as três informações necessárias para a instanciação da classe [ArticlesDaoPlainODBC]. Vejamos um exemplo. Suponhamos que se queira escrever uma classe de teste da camada [Dao]. Teríamos a seguinte arquitetura:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000055B000000C7F7381DD1.png" width="680" height="99" style="display:inline-block; margin:4px;width:17.997cm;height:2.612cm;" class="odt-zoomable" data-zoom-src="images/100000000000055B000000C7F7381DD1.png" /></td></tr></table>
 
-<p>A estrutura básica de uma classe de teste NUnit [<a href="http://www.nunit.org/"><u><span style="color: #0563c1">http://www.nunit.org/</span></u></a>] pode ser semelhante a esta:</p>
+<p>O esqueleto de uma classe de teste Nunit [http://www.nunit.org/] poderia ser o seguinte:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">System</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">System.Collections</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">NUnit.Framework</span>
@@ -620,22 +621,22 @@
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="o">&lt;</span><span class="n">TestFixture</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Class</span><span class="w"> </span><span class="nc">NunitTestArticlesDaoPlainOdbc</span>
 <a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">        </span><span class="c">&#39; the test object</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">         </span><span class="c">&#39; o objeto a testar</span>
 <a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">articlesDao</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IArticlesDao</span>
 <a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
 <a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">SetUp</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">init</span><span class="p">()</span>
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">            </span><span class="c">&#39; create an instance of the object to be tested</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">             </span><span class="c">&#39; cria-se uma instância do objeto a testar</span>
 <a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">            </span><span class="n">articlesDao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">New</span><span class="w"> </span><span class="n">ArticlesDaoPlainODBC</span><span class="p">(</span><span class="s">&quot;odbc-firebird-articles&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;SYSDBA&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;masterkey&quot;</span><span class="p">)</span>
 <a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>
 <a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">Test</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">testGetAllArticles</span><span class="p">()</span>
-<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">            </span><span class="c">&#39; visual check</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">             </span><span class="c">&#39; verificação visual</span>
 <a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="w">            </span><span class="n">listArticles</span><span class="p">()</span>
 <a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>
-<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="w">        </span><span class="c">&#39; screen listing</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="w">         </span><span class="c">&#39; listagem do ecrã</span>
 <a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">listArticles</span><span class="p">()</span>
 <a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">articles</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">articlesDao</span><span class="p">.</span><span class="n">getAllArticles</span>
 <a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a><span class="w">            </span><span class="k">For</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">To</span><span class="w"> </span><span class="n">articles</span><span class="p">.</span><span class="n">Count</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
@@ -646,14 +647,14 @@
 <a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a>
 <a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">Class</span>
 </code></pre></div>
-<p>A estrutura de testes NUnit é uma adaptação para a plataforma .NET da estrutura JUnit, que existe para a plataforma Java. Na classe acima, o método com o atributo &lt;SetUp()&gt; é executado antes de cada método de teste. O método com o atributo &lt;TearDown()&gt; é executado após cada teste. Não há nenhum no exemplo acima. Aqui, vemos que o método [init], que possui o atributo &lt;SetUp()&gt;, instancia um objeto [ArticlesDaoPlainODBC] codificando de forma rígida as três informações que o construtor do objeto requer.</p>
-<p>A nossa classe de teste é vulnerável a alterações em qualquer um dos valores codificados. Seria preferível armazená-los num ficheiro de configuração para evitar recompilações desnecessárias quando forem alterados. A abordagem padrão para configurar uma aplicação é utilizar um ficheiro que contenha todas as informações suscetíveis de alteração ao longo do tempo. Existe uma grande variedade de ficheiros de configuração disponíveis. A tendência atual é utilizar ficheiros XML. Esta é a opção escolhida pelo Spring. O ficheiro que configura um objeto [ArticlesDaoPlainODBC] poderia ter o seguinte aspeto:</p>
+<p>O ambiente de teste Nunit é uma adaptação para a plataforma .NET do ambiente JUnit que existe para a plataforma Java. Na classe acima, o método com o atributo &lt;SetUp()&gt; é executado antes de cada método de teste. O método com o atributo &lt;TearDown()&gt; é, por sua vez, executado após cada teste. Não há nenhum no exemplo acima. Aqui, vemos que o método [init], que possui o atributo &lt;SetUp()&gt;, instancia um objeto [ArticlesDaoPlainODBC], passando-lhe «em código» as três informações de que o construtor desse objeto necessita.</p>
+<p>A nossa classe de teste fica à mercê de uma alteração numa das informações codificadas de forma «estática». Seria preferível que estas fossem registadas num ficheiro de configuração, de modo a evitar recompilações desnecessárias quando forem alteradas. A solução habitual para configurar uma aplicação é a utilização de um ficheiro onde se encontram todas as informações suscetíveis de sofrer alterações ao longo do tempo. Existe uma grande variedade de ficheiros de configuração. A tendência atual é utilizar ficheiros XML. Esta é a opção adotada pelo Spring. O ficheiro que configura um objeto [ArticlesDaoPlainODBC] poderia ser o seguinte:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;iso-8859-1&quot; ?&gt;</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="cp">&lt;!DOCTYPE objects PUBLIC &quot;-//SPRING//DTD OBJECT//EN&quot;</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="cp">&quot;http://www.springframework.net/dtd/spring-objects.dtd&quot;&gt;</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nt">&lt;objects&gt;</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">     </span><span class="cm">&lt;!-- the IArticlesDao interface implementation class --&gt;</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">     </span><span class="cm">&lt;!-- a classe de implementação da interface IArticlesDao --&gt;</span>
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="nt">&lt;description&gt;</span>Gestion<span class="w"> </span>d&#39;une<span class="w"> </span>table<span class="w"> </span>d&#39;articles<span class="nt">&lt;/description&gt;</span>
 <a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="nt">&lt;object</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;articlesdao&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;istia.st.articles.dao.ArticlesDaoPlainODBC, articlesdao&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">      </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
@@ -668,32 +669,32 @@
 <a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="w">    </span><span class="nt">&lt;/object&gt;</span>
 <a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="nt">&lt;/objects&gt;</span>
 </code></pre></div>
-<p>O ficheiro de configuração do Spring descreve os objetos a instanciar. Geralmente, não especifica quando serão instanciados. O momento da sua instanciação é, portanto, determinado pelo código que utiliza este ficheiro. Os objetos descritos num ficheiro de configuração do Spring podem ser instanciados e inicializados de duas formas diferentes:</p>
+<p>O ficheiro de configuração do Spring descreve os objetos a instanciar. Em geral, não indica em que momento serão instanciados. O momento da sua instanciação é, portanto, decidido pelo código que utiliza esse ficheiro. Os objetos descritos num ficheiro de configuração do Spring podem ser instanciados e inicializados de duas formas diferentes:</p>
 <ul>
-<li>especificando, como mostrado acima, os parâmetros a serem passados ao construtor do objeto</li>
-<li>fornecendo valores para as propriedades do objeto. Neste caso, o objeto deve ter um construtor padrão que o Spring utilizará para a instanciação.</li>
+<li>indicando, como acima, os parâmetros a passar ao construtor do objeto</li>
+<li>fornecendo valores às propriedades do objeto (Property). Neste caso, o objeto deve possuir um construtor por predefinição que o Spring utilizará para a instanciação.</li>
 </ul>
-<p>Os objetos numa aplicação cuja função é fornecer um serviço são frequentemente criados como uma única instância. Estes são chamados <strong>de singletons</strong>. Assim, no nosso exemplo de aplicação multicamadas apresentado no início deste documento, o acesso à base de dados de produtos será tratado por uma única instância da classe [ArticlesDaoPlainODBC]. Numa aplicação web, estes objetos de serviço atendem a vários clientes simultaneamente. Não criamos um objeto de serviço para cada cliente.</p>
-<p>O ficheiro de configuração Spring acima permite-lhe criar um único objeto de <strong>serviço</strong> do tipo [ArticlesDaoPlainODBC] num pacote denominado [istia.st.articles.dao]. As três informações exigidas pelo construtor deste objeto são definidas dentro de uma tag <strong>&lt;object&gt;...&lt;/object&gt;</strong>. Haverá tantas tags <strong>&lt;object&gt;</strong> quantos os singletons a serem criados.</p>
-<p>Vamos analisar a configuração:</p>
+<p>Os objetos que, numa aplicação, têm como função prestar um serviço são frequentemente criados numa única instância. Chamam-se <strong>singletons</strong>. Assim, no nosso exemplo de aplicação multicamadas apresentado no início deste documento, o acesso à base de dados de artigos será assegurado por uma única instância da classe [ArticlesDaoPlainODBC]. Numa aplicação web, estes objetos de serviço atendem a vários clientes ao mesmo tempo. Não se cria um objeto de serviço por cliente.</p>
+<p>O ficheiro de configuração do Spring acima permite criar um único objeto <strong>de serviço</strong> do tipo [ArticlesDaoPlainODBC] num pacote denominado [istia.st.articles.dao]. As três informações necessárias ao construtor deste objeto estão definidas dentro de uma baliza <strong>&lt;object&gt;...&lt;/object&gt;</strong>. Haverá tantas balizas <strong>&lt;object&gt;</strong> quantos os singletons a construir.</p>
+<p>Vamos detalhar a configuração:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">&lt;objects&gt;</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>...
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nt">&lt;/objects&gt;</span>
 </code></pre></div>
-<p><strong>&lt;objects&gt;</strong> é a tag raiz de um ficheiro de configuração Spring. Declara a descrição dos objetos singleton a serem instanciados.</p>
+<p><strong>&lt;objects&gt;</strong> é a baliza raiz de um ficheiro de configuração do Spring. Indica a descrição dos objetos singleton a instanciar.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="w">    </span><span class="nt">&lt;description&gt;</span>Gestion<span class="w"> </span>d&#39;une<span class="w"> </span>table<span class="w"> </span>d&#39;articles<span class="nt">&lt;/description&gt;</span>
 </code></pre></div>
-<p>A tag <strong>&lt;description&gt;</strong> é opcional. Pode ser utilizada, por exemplo, para descrever o objetivo do ficheiro de configuração.</p>
+<p>A baliza <strong>&lt;description&gt;</strong> é opcional. Pode ser utilizada, por exemplo, para descrever a função do ficheiro de configuração.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>&lt;object id=&quot;articlesdao&quot; type=&quot;istia.st.articles.dao.ArticlesDaoPlainODBC, articlesdao&quot;&gt;
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>...    
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>&lt;/object&gt;
 </code></pre></div>
-<p>A tag <strong>&lt;object&gt;</strong> é utilizada para descrever um objeto a ser instanciado. Aqui, possui dois atributos:</p>
+<p>A baliza <strong>&lt;object&gt;</strong> serve para descrever um objeto a ser instanciado. Aqui, possui dois atributos:</p>
 <ul>
-<li><strong>name</strong>: o identificador do objeto. O código externo fará referência ao objeto utilizando este nome.</li>
-<li><strong>class</strong>: no formato «nome da classe, nome da assembly». A primeira parte é o nome completo da classe a ser instanciada. A segunda parte é o nome da DLL que contém essa classe. No nosso exemplo, a classe está localizada num ficheiro chamado [articlesdao.dll]</li>
+<li><strong>name</strong>: identificador do objeto. É através deste nome que o código externo fará referência ao objeto.</li>
+<li><strong>class</strong>: na forma «nome da classe, nome do conjunto». A primeira informação é o nome completo da classe a instanciar. A segunda é o nome do DLL que contém essa classe. No nosso exemplo, a classe encontra-se num ficheiro denominado [articlesdao.dll]</li>
 </ul>
-<p>O conteúdo da tag <strong>&lt;object&gt;</strong> é utilizado para descrever como o objeto é instanciado:</p>
+<p>O conteúdo da baliza <strong>&lt;object&gt;</strong> serve para descrever o modo de instanciação do objeto:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="w">    </span><span class="nt">&lt;object</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;articlesdao&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;istia.st.articles.dao.ArticlesDaoPlainODBC, articlesdao&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">      </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">            </span><span class="nt">&lt;value&gt;</span>odbc-firebird-articles<span class="nt">&lt;/value&gt;</span>
@@ -706,12 +707,12 @@
 <a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">        </span><span class="nt">&lt;/constructor-arg&gt;</span>
 <a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">    </span><span class="nt">&lt;/object&gt;</span>
 </code></pre></div>
-<p>Vamos rever a assinatura do construtor da classe [ArticlesDaoPlainODBC]:</p>
+<p>Recorde-se a assinatura do fabricante da classe [ArticlesDaoPlainODBC]:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">New</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">DSN</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="k">ByVal</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="k">ByVal</span><span class="w"> </span><span class="n">passwd</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span>
 </code></pre></div>
-<p>O objeto Spring [articlesdao] será instanciado pelo construtor acima utilizando as três informações do ficheiro de configuração: [odbc-firebird-articles, SYSDBA, masterkey].</p>
-<p>Quando serão construídos os objetos definidos no ficheiro Spring? Todas as aplicações têm um método que é garantidamente o primeiro a ser executado. É geralmente neste método que a construção de singletons é solicitada. A inicialização da aplicação pode ser tratada pelo método <strong><code>main</code></strong> da aplicação, caso exista. Para uma aplicação ASP.NET, este pode ser o método <code>[**Application\_Start**]</code> no ficheiro <code>[**global.asax**]</code>. Para a nossa classe de teste <code>[Nunit]</code>, a inicialização da aplicação ocorre no método associado ao atributo <strong><code>&amp;lt;Setup()</code></strong>.  </p>
-<p>Como utilizamos o ficheiro de configuração acima na nossa classe [Nunit]? Aqui está um exemplo:</p>
+<p>O objeto Spring [articlesdao] será instanciado pelo construtor acima com as três informações do ficheiro de configuração: [odbc-firebird-articles, SYSDBA, masterkey].</p>
+<p>Em que momento ocorrerá a criação dos objetos definidos no ficheiro Spring? Em qualquer aplicação, existe um método que é garantidamente o primeiro a ser executado. É geralmente nesse método que a criação dos singletons é solicitada. A inicialização de uma aplicação pode ser atribuída ao método <strong>main</strong> dessa mesma aplicação, caso esta o possua. Para uma aplicação ASP.NET, pode ser o método [Application_Start] do ficheiro [global.asax]. Para a nossa classe de teste [Nunit], a inicialização da aplicação ocorre no método associado ao atributo <strong>&lt;Setup()&gt;</strong>.  </p>
+<p>Como utilizar o ficheiro de configuração acima na nossa classe [Nunit]? Eis um exemplo:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">System</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">System.Collections</span>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">NUnit.Framework</span>
@@ -725,24 +726,24 @@
 <a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">    </span><span class="o">&lt;</span><span class="n">TestFixture</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Class</span><span class="w"> </span><span class="nc">NunitSpringTestArticlesDaoPlainOdbc</span>
 <a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>
-<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">        </span><span class="c">&#39; the test object</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">         </span><span class="c">&#39; o objeto a testar</span>
 <a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">articlesDao</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IArticlesDao</span>
 <a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>
 <a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">SetUp</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">init</span><span class="p">()</span>
-<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="w">      </span><span class="c">&#39; retrieve an instance of the Spring object manufacturer</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="w">       </span><span class="c">&#39; obtém-se uma instância do criador de objetos Spring</span>
 <a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">factory</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">XmlObjectFactory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">New</span><span class="w"> </span><span class="n">XmlObjectFactory</span><span class="p">(</span><span class="k">New</span><span class="w"> </span><span class="n">FileStream</span><span class="p">(</span><span class="s">&quot;spring-config-plainodbc.xml&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">FileMode</span><span class="p">.</span><span class="n">Open</span><span class="p">))</span>
-<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a><span class="w">      </span><span class="c">&#39; request instantiation of the articles dao object</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a><span class="w">       </span><span class="c">&#39; solicita-se a instanciação do objeto DAO «artigos»</span>
 <a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a><span class="w">            </span><span class="n">articlesDao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CType</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="n">GetObject</span><span class="p">(</span><span class="s">&quot;articlesdao&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="p">)</span>
 <a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a>
 <a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">Test</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">testGetAllArticles</span><span class="p">()</span>
-<a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a><span class="w">            </span><span class="c">&#39; visual check</span>
+<a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a><span class="w">             </span><span class="c">&#39; verificação visual</span>
 <a id="__codelineno-12-28" name="__codelineno-12-28" href="#__codelineno-12-28"></a><span class="w">            </span><span class="n">listArticles</span><span class="p">()</span>
 <a id="__codelineno-12-29" name="__codelineno-12-29" href="#__codelineno-12-29"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-12-30" name="__codelineno-12-30" href="#__codelineno-12-30"></a>
-<a id="__codelineno-12-31" name="__codelineno-12-31" href="#__codelineno-12-31"></a><span class="w">        </span><span class="c">&#39; screen listing</span>
+<a id="__codelineno-12-31" name="__codelineno-12-31" href="#__codelineno-12-31"></a><span class="w">         </span><span class="c">&#39; listagem do ecrã</span>
 <a id="__codelineno-12-32" name="__codelineno-12-32" href="#__codelineno-12-32"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">listArticles</span><span class="p">()</span>
 <a id="__codelineno-12-33" name="__codelineno-12-33" href="#__codelineno-12-33"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">articles</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">articlesDao</span><span class="p">.</span><span class="n">getAllArticles</span>
 <a id="__codelineno-12-34" name="__codelineno-12-34" href="#__codelineno-12-34"></a><span class="w">            </span><span class="k">For</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">To</span><span class="w"> </span><span class="n">articles</span><span class="p">.</span><span class="n">Count</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
@@ -753,13 +754,13 @@
 </code></pre></div>
 <p><strong>Comentários</strong>:</p>
 <ul>
-<li>Para instanciar objetos a partir do ficheiro de configuração do Spring, utilizamos um objeto do tipo [XmlObjectFactory]. Trata-se de um objeto «Factory», ou seja, um objeto utilizado para criar outros objetos (Factory = fábrica). O Spring fornece vários tipos de «Factory», dependendo do ficheiro de configuração utilizado. Aqui, o ficheiro é um ficheiro XML, pelo que utilizamos um tipo [XmlObjectFactory].</li>
-<li>Logicamente, um objeto [XmlObjectFactory] requer o nome do ficheiro de configuração XML, neste caso [spring-config-plainodbc.xml]. Mais precisamente, o tipo [XmlObjectFactory] é instanciado com um fluxo de leitura criado a partir do ficheiro XML cujo nome é fornecido.</li>
-<li>Assim que o objeto [XmlObjectFactory] é criado, obtém-se um objeto do ficheiro de configuração através <strong>de [XmlObjectFactory].getObject(&quot;identifier&quot;),</strong> onde &quot;identifier&quot; é o atributo [id] de um dos objetos no ficheiro de configuração.</li>
-<li>Se o objeto solicitado ainda não tiver sido instanciado, o Spring instancí-lo-á utilizando as informações do seu ficheiro de configuração e devolverá uma referência ao mesmo ao programa que o invocou. Se o objeto já tiver sido instanciado, o Spring limita-se a devolver a referência ao objeto existente. Este é o princípio do singleton.</li>
-<li>Note que a classe de teste [Nunit] não conhece o nome da classe de acesso aos dados. Este nome encontra-se no ficheiro de configuração. A classe de teste solicita simplesmente um objeto que implemente a interface [IArticlesDao]:</li>
+<li>para instanciar os objetos do ficheiro de configuração do Spring, utiliza-se um objeto do tipo [XmlObjectFactory]. Trata-se de um objeto do tipo «Factory», c.a.d, um objeto que serve para criar outros objetos (Factory = fábrica). O Spring dispõe de vários tipos de «Factory», dependendo do ficheiro de configuração utilizado. Neste caso, trata-se de um ficheiro XML e, por isso, utiliza-se um tipo [XmlObjectFactory].</li>
+<li>De forma bastante lógica, um objeto do tipo [XmlObjectFactory] necessita do nome do ficheiro de configuração XML, neste caso, [spring-config-plainodbc.xml]. Mais precisamente, o tipo [XmlObjectFactory] é instanciado com um fluxo de leitura criado a partir do ficheiro XML, cujo nome é especificado.</li>
+<li>Assim que o objeto do tipo [XmlObjectFactory] for criado, obtém-se um objeto do ficheiro de configuração através de <strong>[XmlObjectFactory].getObject(&quot;identificador&quot;),</strong> em que &quot;identificador&quot; é o atributo [id] de um dos objetos do ficheiro de configuração.</li>
+<li>Se o objeto solicitado ainda não tiver sido instanciado, o Spring instancia-o utilizando as informações do seu ficheiro de configuração e devolve uma referência ao programa chamador. Se o objeto já tiver sido instanciado, o Spring limita-se a devolver a referência do objeto já existente. Este é o princípio do singleton.</li>
+<li>Note-se que a classe de teste [Nunit] não conhece o nome da classe de acesso aos dados. Esse nome encontra-se no ficheiro de configuração. A classe de teste limita-se a solicitar um objeto que implemente a interface [IArticlesDao]:</li>
 </ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="w">        </span><span class="c">&#39; the test object</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="w">         </span><span class="c">&#39; o objeto a testar</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">articlesDao</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IArticlesDao</span>
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
 <a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">SetUp</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
@@ -768,22 +769,22 @@
 <a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">            </span><span class="n">articlesDao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CType</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="n">GetObject</span><span class="p">(</span><span class="s">&quot;articlesdao&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="p">)</span>
 <a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 </code></pre></div>
-<p>Esse é o objetivo do Spring. Se alterarmos a classe de implementação, a nossa classe de teste não precisará de ser alterada. Basta modificarmos o ficheiro de configuração do Spring. A classe de teste, por sua vez, funciona simplesmente com uma interface em vez de uma classe.</p>
-<p>Vamos encerrar esta apresentação com alguns pontos práticos.</p>
-<p>Quando escrevemos «O Spring irá instanciar...», o que queremos dizer exatamente? Para a plataforma .NET, o Spring está contido em três ficheiros:</p>
+<p>É aí que reside todo o interesse do Spring. Se alterarmos a classe de implementação, a nossa classe de teste não terá de ser alterada. Basta modificar o ficheiro de configuração do Spring. A classe de teste, por sua vez, limita-se a trabalhar com uma interface e não com uma classe.</p>
+<p>Vamos terminar esta apresentação com alguns pontos práticos.</p>
+<p>Quando escrevemos «O Spring vai instanciar...», o que queremos dizer exatamente? Para a plataforma .NET, o Spring está contido em três ficheiros:</p>
 <p><img src="images/10000000000001460000004E5F4351A0.png" width="326" height="78" style="width:8.624cm;height:2.064cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001460000004E5F4351A0.png" /></p>
-<p>Para um projeto .NET criado com o Visual Studio que precise de utilizar o Spring, proceda da seguinte forma: </p>
+<p>Para um projeto .NET criado com o Visual Studio e que deva utilizar o Spring, proceder-se-á da seguinte forma: </p>
 <ul>
-<li>Os três ficheiros acima serão colocados na pasta [bin] do projeto</li>
-<li>O [Spring.Core.dll] deve ser incluído nas referências do projeto:</li>
+<li>os três ficheiros acima referidos serão colocados na pasta [bin] do projeto</li>
+<li>O ficheiro [Spring.Core.dll] deve fazer parte das referências do projeto:</li>
 </ul>
 <p><img src="images/10000000000000970000006133FAC914.png" width="151" height="97" style="width:3.993cm;height:2.565cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000970000006133FAC914.png" /></p>
 <ul>
-<li>e as classes que utilizam o Spring devem importar determinados namespaces, incluindo frequentemente os seguintes:</li>
+<li>as classes que utilizam o Spring terão de importar determinados espaços de nomes, entre os quais, frequentemente, o seguinte:</li>
 </ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">Spring.Objects.Factory.Xml</span>
 </code></pre></div>
-<p>Outro ponto prático: onde se coloca o ficheiro de configuração do Spring? Existem vários locais possíveis. Um deles é a pasta [bin] do projeto. Foi aí que o ficheiro [spring-config-plainodbc.xml] do exemplo foi colocado.</p>
+<p>Outro aspeto prático: onde se coloca o ficheiro de configuração do Spring? Existem vários locais possíveis. Um deles é a pasta [bin] do projeto. Foi aí que foi colocado o ficheiro [spring-config-plainodbc.xml] do exemplo analisado.</p>
 
 
 

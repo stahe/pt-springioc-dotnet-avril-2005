@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -374,7 +376,7 @@
   <span class="md-ellipsis">
     
   
-    3. Inversão de Controlo (IoC)
+    3. Inversão de controlo IoC
   
 
     
@@ -401,7 +403,7 @@
   <span class="md-ellipsis">
     
   
-    4. Injeção de Dependências
+    4. Injeção de dependências
   
 
     
@@ -540,20 +542,20 @@
 
 
 <h1 id="1-introducao">1. <span style="color: #365f91">Introdução</span></h1>
-<p>O PDF do documento está disponível |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQCSMHgHdxbfTo0oL21sKUwNATgk29HB935BQJ6rVqvZoV0?e=lwmUiq">AQUI</a>|.</p>
-<p>Os exemplos neste documento estão |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQBD8ilkSZuHSZM0jwgG8gHWAYT09DIhc4b_VvzfCtVhHq4?e=DkYQ9l">AQUI</a>|.</p>
-<p><strong>Objetivo deste documento</strong>:</p>
+<p>O PDF do documento está disponível |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQCSMHgHdxbfTo0oL21sKUwNATgk29HB935BQJ6rVqvZoV0?e=SqR1xv">AQUI</a>|.</p>
+<p>Os exemplos deste documento são |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQBD8ilkSZuHSZM0jwgG8gHWAYT09DIhc4b_VvzfCtVhHq4?e=CKeE7I">AQUI</a>|.</p>
+<p><strong>Objetivos do documento</strong>:</p>
 <ul>
-<li>Explorar as opções de configuração e integração do framework Spring (<a href="http://www.springframework.org/"><u><span style="color: #0563c1">http://www.springframework.org</span></u></a>) para uma aplicação .NET (<a href="http://www.springframework.net/"><u><span style="color: #0563c1">http://www.springframework.net/</span></u></a>)</li>
-<li>definir e utilizar o conceito de IoC (Inversão de Controlo), também conhecido como Injeção de Dependências</li>
+<li>descobrir as possibilidades de configuração e integração do framework Spring (<a href="http://www.springframework.org/"><u><span style="color: #0563c1">http://www.springframework.org</span></u></a>) para uma aplicação .NET (<a href="http://www.springframework.net/"><u><span style="color: #0563c1">http://www.springframework.net/</span></u></a>)</li>
+<li>definir e utilizar o conceito de IoC (Inversion of Control), também conhecido como injeção de dependências (Dependency Injection)</li>
 </ul>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
-<p>As ideias apresentadas neste documento baseiam-se num livro que li no verão de 2004, uma obra magnífica de <strong>Rod Johnson: J2EE Development without EJB,</strong> publicado pela <strong>Wrox</strong>.</p>
+<p>As ideias expressas neste documento têm origem num livro lido durante o verão de 2004, uma magnífica obra de <strong>Rod Johnson: «J2EE Development without EJB», publicado</strong> pela editora <strong>Wrox</strong>.</p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
-<p>Já foi escrito um documento sobre <strong>IoC do Spring para Java</strong> [<a href="https://stahe.github.io/pt-java-spring-dec-2015/curso-introducao-ao-spring-framework.html"><u><span style="color: #0563c1">https://stahe.github.io/pt-java-spring-dec-2015/curso-introducao-ao-spring-framework.html</span></u></a>]. Este documento aborda o mesmo conteúdo, mas adapta-o à plataforma .NET. A linguagem .NET utilizada nos exemplos é o VB.NET.</p>
-<p><strong>O Spring.net</strong> encontra-se atualmente apenas na versão 0.6 RC3 (abril de 2005). Consulte o apêndice para saber onde encontrá-lo. Uma vez que <strong>o Spring.net</strong> ainda se encontra em desenvolvimento, apenas algumas das funcionalidades do Spring/Java foram portadas até ao momento, mas estas são as que constituem o núcleo do Spring: <strong>inversão de controlo</strong> (IoC) e <strong>programação orientada a aspetos</strong> (AOP). Apresentamos aqui apenas o conceito de inversão de controlo.</p>
-<p>É possível que alguns dos detalhes técnicos aqui apresentados venham a sofrer alterações no futuro. O valor do Spring não reside nestes detalhes técnicos, mas sim na sua filosofia. É esta filosofia que convidamos o leitor a descobrir.</p>
-<p>A secção prática deste documento fornece vários exemplos. Estes utilizam classes de teste <strong>NUnit</strong>. Estas são o equivalente .NET das classes de teste <strong>JUnit</strong> do Java. No apêndice, encontrará onde obter o [NUnit] e como instalá-lo. </p>
+<p>Já foi escrito um documento <strong>sobre o Spring IoC para Java</strong> [<a href="https://stahe.github.io/pt-java-spring-dec-2015/"><u><span style="color: #000080">Introdução à linguagem Java e ao ecossistema Spring através de um estudo de caso (2015)</span></u></a>]. O presente documento retoma o mesmo conteúdo, mas adapta-o à plataforma .NET. A linguagem .NET utilizada nos exemplos é a VB.NET.</p>
+<p><strong>O Spring.net</strong> encontra-se ainda na versão 0.6 RC3 (abril de 2005). No anexo, poderá encontrar onde o localizar. Como <strong>o Spring.net</strong> se encontra em fase de desenvolvimento, até ao momento apenas algumas das funcionalidades do Spring/Java foram portadas, mas são precisamente aquelas que constituem o núcleo do Spring: <strong>a inversão de controlo</strong> (IoC) e a <strong>programação orientada por aspetos</strong> (AOP). Apresentamos aqui apenas o conceito de inversão de controlo.</p>
+<p>É possível que alguns detalhes técnicos aqui apresentados venham a sofrer alterações no futuro. O interesse do Spring não reside nesses detalhes técnicos, mas sim na sua filosofia. É esta que o leitor é convidado a descobrir.</p>
+<p>A parte prática do documento apresenta vários exemplos. Estes utilizam as classes de teste <strong>Nunit</strong>. Estas são o equivalente, para .NET, às classes de teste <strong>Junit</strong> de Java. No anexo, encontrará onde obter o [Nunit] e como o instalar. </p>
 
 
 

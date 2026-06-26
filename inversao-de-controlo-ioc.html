@@ -29,7 +29,7 @@
     
     
       
-        <title>3. Inversão de Controlo (IoC) - Spring IoC para .NET</title>
+        <title>3. Inversão de controlo IoC - Spring IoC para .NET</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              3. Inversão de Controlo (IoC)
+              3. Inversão de controlo IoC
             
           </span>
         </div>
@@ -373,7 +375,7 @@
   <span class="md-ellipsis">
     
   
-    3. Inversão de Controlo (IoC)
+    3. Inversão de controlo IoC
   
 
     
@@ -401,7 +403,7 @@
   <span class="md-ellipsis">
     
   
-    4. Injeção de Dependências
+    4. Injeção de dependências
   
 
     
@@ -539,58 +541,58 @@
 
 
 
-<h1 id="3-inversao-de-controlo-ioc">3. <span style="color: #365f91">Inversão de Controlo (IoC)</span></h1>
-<p>Vamos agora concentrar-nos no conceito de <strong>Inversão de Controlo</strong> (IoC) utilizado pelo Spring para configurar aplicações. Para ilustrar este conceito, voltemos à arquitetura da nossa aplicação de teste anterior:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000563000000E5510FF327.png" width="680" height="113" style="display:inline-block; margin:4px;width:17.997cm;height:2.99cm;" class="odt-zoomable" data-zoom-src="images/1000000000000563000000E5510FF327.png" /></td></tr></table>
+<h1 id="3-inversao-de-controlo-ioc">3. <span style="color: #365f91">Inversão de controlo IoC</span></h1>
+<p>Vamos agora debruçar-nos sobre o conceito <strong>de inversão de controlo</strong> (IoC, Inversion of Control) utilizado pelo Spring para configurar as aplicações. Para ilustrar este conceito, voltemos à arquitetura da nossa aplicação de teste anterior:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000563000000E5510FF327.png" width="680" height="113" style="display:inline-block; margin:4px;width:17.997cm;height:2.988cm;" class="odt-zoomable" data-zoom-src="images/1000000000000563000000E5510FF327.png" /></td></tr></table>
 
-<p>Para aceder aos dados do SGBD, a classe de teste deve utilizar os serviços de um objeto que implemente a interface [IArticlesDao], por exemplo, um objeto do tipo [ArticlesDaoPlainODBC]. Analisámos duas soluções possíveis para instanciar tal objeto:</p>
+<p>Para aceder aos dados do SGBD, a classe de teste deve utilizar os serviços de um objeto que implemente a interface [IArticlesDao], por exemplo, um objeto do tipo [ArticlesDaoPlainODBC]. Analisámos duas soluções possíveis para instanciar um objeto deste tipo:</p>
 <ul>
-<li>Na primeira solução, a própria classe de teste solicitou a instanciação de um objeto do tipo [ArticlesDaoPlainODBC]:</li>
+<li>na primeira solução, a própria classe de teste solicitava a instanciação de um objeto do tipo [ArticlesDaoPlainODBC]:</li>
 </ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">    &lt;TestFixture()&gt;</span><span class="w"> </span>_
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Class</span><span class="w"> </span><span class="nc">NunitTestArticlesDaoPlainOdbc</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">        </span><span class="c">&#39; the test object</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">         </span><span class="c">&#39; o objeto a testar</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">articlesDao</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IArticlesDao</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">SetUp</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">init</span><span class="p">()</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">            </span><span class="c">&#39; create an instance of the object to be tested</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">             </span><span class="c">&#39; cria-se uma instância do objeto a testar</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">            </span><span class="n">articlesDao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">New</span><span class="w"> </span><span class="n">ArticlesDaoPlainODBC</span><span class="p">(</span><span class="s">&quot;odbc-firebird-articles&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;SYSDBA&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;masterkey&quot;</span><span class="p">)</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">...</span>
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">Class</span>
 </code></pre></div>
-<p>Existe uma <strong>dependência codificada no nome da classe no código</strong>. Se a classe que implementa a interface [IArticlesDao] fosse alterada, o código no método [init] <strong>teria de ser modificado</strong>. Existem as seguintes relações entre os objetos:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000061E0000016399938C98.png" width="680" height="154" style="display:inline-block; margin:4px;width:17.997cm;height:4.08cm;" class="odt-zoomable" data-zoom-src="images/100000000000061E0000016399938C98.png" /></td></tr></table>
+<p>Existe uma <strong>dependência rígida no código relativamente ao nome da classe</strong>. Se a classe de implementação da interface [IArticlesDao] vier a mudar, o código do método [init] <strong>terá de ser alterado</strong>. Existem as seguintes relações entre os objetos:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000061E0000016399938C98.png" width="680" height="154" style="display:inline-block; margin:4px;width:17.997cm;height:4.08cm;" class="odt-zoomable" data-zoom-src="images/100000000000061E0000016399938C98.png" /></td></tr></table>
 
-<p>A classe [NunitTestArticlesDaoPlainOdbc] toma a iniciativa de criar o objeto [ArticlesDaoPlainODBC] de que necessita. Voltando ao termo «inversão de controlo», podemos dizer que é ela que tem o «controlo» sobre a criação do objeto de que necessita.</p>
+<p>A própria classe [NunitTestArticlesDaoPlainOdbc] toma a iniciativa de criar o objeto [ArticlesDaoPlainODBC] de que necessita. Voltando ao termo «inversão de controlo», dir-se-á que é ela que tem o «controlo» para criar o objeto de que necessita.</p>
 <ul>
-<li>A segunda solução adota uma abordagem diferente. A classe de teste passou a ser a seguinte:</li>
+<li>A segunda solução funciona de forma diferente. A classe de teste passou a ser a seguinte:</li>
 </ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">    &lt;TestFixture()&gt;</span><span class="w"> </span>_
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Class</span><span class="w"> </span><span class="nc">NunitSpringTestArticlesDaoPlainOdbc</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">        </span><span class="c">&#39; the test object</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">         </span><span class="c">&#39; o objeto a testar</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">articlesDao</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IArticlesDao</span>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">SetUp</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">init</span><span class="p">()</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">      </span><span class="c">&#39; retrieve an instance of the Spring object manufacturer</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">       </span><span class="c">&#39; recupera-se uma instância do criador de objetos Spring</span>
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">factory</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">XmlObjectFactory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">New</span><span class="w"> </span><span class="n">XmlObjectFactory</span><span class="p">(</span><span class="k">New</span><span class="w"> </span><span class="n">FileStream</span><span class="p">(</span><span class="s">&quot;spring-config-plainodbc.xml&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">FileMode</span><span class="p">.</span><span class="n">Open</span><span class="p">))</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">      </span><span class="c">&#39; request instantiation of the articles dao object</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">       </span><span class="c">&#39; solicita-se a instanciação do objeto «articles dao»</span>
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">            </span><span class="n">articlesDao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CType</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="n">GetObject</span><span class="p">(</span><span class="s">&quot;articlesdao&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="p">)</span>
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="p">...</span>
 <a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">Class</span>
 </code></pre></div>
-<p>Este mecanismo pode ser resumido da seguinte forma:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005B7000001798106E4DD.png" width="680" height="175" style="display:inline-block; margin:4px;width:17.997cm;height:4.637cm;" class="odt-zoomable" data-zoom-src="images/10000000000005B7000001798106E4DD.png" /></td></tr></table>
+<p>Este mecanismo poderia ser esquematizado da seguinte forma:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005B7000001798106E4DD.png" width="680" height="175" style="display:inline-block; margin:4px;width:17.997cm;height:4.637cm;" class="odt-zoomable" data-zoom-src="images/10000000000005B7000001798106E4DD.png" /></td></tr></table>
 
-<p>Aqui, a classe de teste não toma a iniciativa de solicitar a criação de um objeto [ArticlesDaoPlainODBC]. Simplesmente pede ao Spring uma referência a esse objeto. Se o objeto existir, o Spring devolve uma referência ao mesmo. Se não existir, o Spring cria-o. A classe de teste perdeu o controlo sobre a criação do objeto [ArticlesDaoPlainODBC]. Simplesmente solicita uma referência a este objeto. Este pedido obrigará o Spring a criar o objeto neste caso. No entanto, noutro contexto, é possível imaginar que o objeto solicitado já tenha sido criado a pedido da aplicação. O Spring, nesse caso, não recria o objeto, mas devolve uma referência ao objeto existente (singleton). O conceito de Inversão de Controlo (IoC) significa aqui:</p>
+<p>Aqui, a classe de teste não toma a iniciativa de solicitar a criação de um objeto [ArticlesDaoPlainODBC]. Limita-se a solicitar ao Spring uma referência a esse objeto. Se o objeto existir, o Spring devolve uma referência ao mesmo. Se não existir, cria-o. A classe de teste perdeu o controlo sobre a criação do objeto [ArticlesDaoPlainODBC]. Limita-se a solicitar uma referência a esse objeto. Esta solicitação irá, neste caso, obrigar o Spring a criar o objeto. Mas poderíamos imaginar, noutro contexto, que o objeto solicitado já tivesse sido criado a pedido da aplicação. Nesse caso, o Spring não recria o objeto, mas devolve uma referência ao objeto já existente (singleton). O conceito de Inversão de Controlo (IoC) significa, neste contexto:</p>
 <ul>
-<li>que a aplicação nunca toma a iniciativa de criar os singletons de que necessita. Simplesmente solicita referências aos mesmos.</li>
-<li>É o Spring que decide criar um singleton na primeira solicitação de uma referência a ele</li>
+<li>que a aplicação nunca toma a iniciativa de criar os singletons de que necessita. Limita-se a solicitar referências aos mesmos.</li>
+<li>É o Spring que toma a decisão de criar um singleton aquando do primeiro pedido de referência ao mesmo</li>
 </ul>
 
 
